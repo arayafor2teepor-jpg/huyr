@@ -73,35 +73,22 @@ function continueOrSelect(){let s=localStorage.getItem('littleMomentsDeluxe');if
 renderPeople();renderOutfits();update();
 </script>
 <script>
- const translations = {
-  vi: {},
-  en: {
-    'TeeteePor\'s Welcome Home': 'TeeteePor\'s Welcome Home',
-    'Bắt đầu câu chuyện →': 'Start the story →',
-    'Tiến trình được tự động lưu trên thiết bị này.': 'Progress is automatically saved on this device.'
-  },
-  zh: {
-    'TeeteePor\'s Welcome Home': 'TeeteePor 的欢迎之家',
-    'Bắt đầu câu chuyện →': '开始故事 →'
-  },
-  ja: {
-    'TeeteePor\'s Welcome Home': 'TeeteePorのウェルカムホーム',
-    'Bắt đầu câu chuyện →': '物語を始める →'
-  },
-  ko: {
-    'TeeteePor\'s Welcome Home': 'TeeteePor의 웰컴 홈',
-    'Bắt đầu câu chuyện →': '이야기 시작하기 →'
-  }
-};
+ 
 
 function changeLanguage(lang) {
   const dict = translations[lang] || translations.vi;
-  document.querySelectorAll('#home .eyebrow, #home p, #home button').forEach(el => {
-    if (!el.dataset.originalText) el.dataset.originalText = el.textContent;
+
+  document.querySelectorAll('.screen .eyebrow, .screen h2, .screen p, .screen button, .screen .bar span').forEach(el => {
+    if (!el.dataset.originalText) {
+      el.dataset.originalText = el.textContent;
+    }
     el.textContent = dict[el.dataset.originalText] || el.dataset.originalText;
   });
+
   localStorage.setItem('gameLanguage', lang);
 }
+;
+
 // Little Moments Ultimate: 100-chapter branching story extension
 const lmArcs=[
 ['Những ngày đầu','Cuộc gặp bất ngờ','Một lời chào vụng về','Con đường quen','Tách trà đầu tiên','Bức ảnh bị rung','Một bí mật nho nhỏ','Lời hẹn cuối tuần','Cơn mưa bất chợt','Tin nhắn lúc khuya','Ngày đáng nhớ'],
@@ -161,6 +148,11 @@ function showLongEnding(){
   document.getElementById('endingText').textContent=a[2]+`\\n\\nManh mối tìm được: ${lm.found.length}/${lmSecrets.length}. Điểm Âm/Dương: ${lm.polarity||0}.`;
   go('ending');lm.ending=e;lmSave();
 }
+
+const savedLanguage = localStorage.getItem('gameLanguage') || 'vi';
+document.getElementById('gameLanguage').value = savedLanguage;
+changeLanguage(savedLanguage);
+
 // Load the long-story save independently from the original Deluxe save.
 lmLoad();
 </script>
