@@ -121,6 +121,21 @@ function showLongEnding(){
   document.getElementById('endingText').textContent=a[2]+`\\n\\nManh mối tìm được: ${lm.found.length}/${lmSecrets.length}. Điểm Âm/Dương: ${lm.polarity||0}.`;
   go('ending');lm.ending=e;lmSave();
 }
+ const languageTexts = {
+  vi: '🌐 Ngôn ngữ',
+  en: '🌐 Language',
+  zh: '🌐 语言',
+  th: '🌐 ภาษาไทย',
+  ko: '🌐 언어'
+};
+
+function changeLanguage(lang) {
+  localStorage.setItem('gameLanguage', lang);
+  const label = document.querySelector('.language-picker label');
+  if (label) label.textContent = languageTexts[lang] || languageTexts.vi;
+}
+</script>
+</body></html>
 // Load the long-story save independently from the original Deluxe save.
 lmLoad();
 </script>
